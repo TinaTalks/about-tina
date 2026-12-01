@@ -1150,6 +1150,67 @@ body.tt-open .tt-menu{transform:none;visibility:visible;transition:transform .3s
 .a-hl{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:38px;align-items:center;margin-bottom:26px}
 .a-hlt .a-big{font-size:clamp(26px,2.7vw,38px)}
 @media(max-width:900px){.a-hl{grid-template-columns:1fr}.a-hl .a-pic{max-width:360px}}
+
+/* ===== RESPONSIVE v2: keep the desktop layout (sticky photo + content) down to Surface Duo widths; compact phones ===== */
+@media (max-width:900px) and (min-width:521px){
+ .a-sec{padding:64px 0}
+ .ab-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;gap:26px!important;align-items:center;padding:0 22px}
+ .ab-p{order:0!important;max-width:none!important}
+ .ab-p img{aspect-ratio:4/5!important}
+ .ab-p figcaption{display:none!important}
+ .ab-t h1{font-size:clamp(30px,6.2vw,48px)!important}
+ .a-sx{grid-template-columns:minmax(0,37%) minmax(0,1fr)!important;gap:24px!important}
+ .a-sl{position:sticky!important;top:124px;display:flex;flex-direction:column;max-height:calc(100vh - 144px);overflow:hidden}
+ .a-sl h2{font-size:clamp(21px,3.6vw,30px)!important;margin-top:10px!important}
+ .a-sl .a-lead{font-size:13.5px!important;line-height:1.5!important;margin-top:10px!important}
+ #where .a-sl{height:calc(100vh - 144px)}
+ .a-sl .a-pic{flex:1 1 0;min-height:110px;margin-top:14px!important;max-height:none!important;aspect-ratio:auto!important}
+ .a-sl .a-pic img{width:100%;height:100%!important;object-fit:cover!important;object-position:50% 22%}
+ .a-sl .btns{margin-top:18px!important;flex-direction:column;align-items:stretch}
+ .a-sl .btns .btn{width:100%;text-align:center}
+ .a-grid2{grid-template-columns:1fr!important}
+ .a-hl,.a-feat{grid-template-columns:minmax(0,38%) 1fr!important;gap:16px!important}
+ .a-hl .a-pic,.a-feat .a-pic{max-width:none!important}
+ .a-hlt .a-big,.a-featt .a-big{font-size:clamp(18px,3vw,26px)!important;line-height:1.15}
+ .a-rev{grid-template-columns:minmax(0,1fr) minmax(0,34%)!important;gap:24px!important}
+ .a-rev .a-photo,.a-photo{order:0!important;position:sticky!important;top:124px}
+ .a-sl.a-photo{display:block!important;max-height:none!important;overflow:visible!important;height:auto!important}
+ .a-sl.a-photo .a-pic{flex:none!important;margin-top:0!important;aspect-ratio:3/4!important;max-height:calc(100vh - 160px)!important;min-height:0!important}
+ .a-sl.a-photo .a-pic img{object-position:50% 25%}
+ 
+}
+@media (max-width:520px){
+ .a-sec{padding:54px 0}
+ /* hero: photo stays top right, headline beside it */
+ .ab-grid{display:grid!important;grid-template-columns:minmax(0,1fr) 38%!important;grid-template-areas:"ov pic" "h1 pic" "lead lead" "sub sub" "btns btns";gap:10px 16px!important;align-items:start;padding:0 20px}
+ .ab-t{display:contents!important}
+ .ab-t .overline{grid-area:ov;margin:0}
+ .ab-t h1{grid-area:h1;font-size:clamp(24px,7.2vw,30px)!important;margin:0;min-width:0}
+ .ab-t h1 span,.ab-t h1 em{display:block;white-space:normal!important;overflow-wrap:break-word}
+ .ab-t .ab-lead{grid-area:lead;margin-top:10px}
+ .ab-t .ab-sub{grid-area:sub}
+ .ab-t .btns{grid-area:btns}
+ .ab-p{grid-area:pic;order:0!important;max-width:none!important;align-self:start}
+ .ab-p img{aspect-ratio:3/4!important;border-radius:16px}
+ .ab-p figcaption{display:none!important}
+ /* section 3: photo top right beside heading */
+ #where .a-sl{display:grid!important;grid-template-columns:minmax(0,1fr) 38%;gap:0 16px;position:static!important;max-height:none}
+ #where .a-sl .a-num{grid-column:1;grid-row:1}
+ #where .a-sl h2{grid-column:1;grid-row:2;font-size:clamp(24px,7vw,30px)!important}
+ #where .a-sl .a-pic{grid-column:2;grid-row:1 / span 2;margin:0!important;align-self:start;aspect-ratio:3/4;max-height:none}
+ #where .a-sl .a-pic img{height:100%;object-fit:cover}
+ #where .a-sl .a-lead{grid-column:1 / -1;grid-row:3;margin-top:14px}
+ /* sections 4 and 5: small photo beside text, not a huge block */
+ .a-hl,.a-feat{grid-template-columns:minmax(0,36%) 1fr!important;gap:14px!important;align-items:center}
+ .a-hl .a-pic,.a-feat .a-pic{max-width:none!important}
+ .a-hlt .a-big,.a-featt .a-big{font-size:17px!important;line-height:1.2}
+ .a-featt .a-p{font-size:13px}
+ .a-mos{gap:8px}
+ /* meet: photo compact */
+ .a-rev .a-photo,.a-photo{position:static!important}
+ .a-rev .a-photo .a-pic,.a-photo .a-pic{aspect-ratio:4/3!important;max-height:46vh!important}
+ .a-rev .a-photo .a-pic img,.a-photo .a-pic img{object-position:50% 20%}
+}
 </style>
 </head>
 <body>
